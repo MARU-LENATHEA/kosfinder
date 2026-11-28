@@ -1,30 +1,29 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:kosfinder/main.dart';
+import 'package:kosfinder/models/kos.dart';
+import 'package:kosfinder/repositories/kos_repository.dart';
+
+class _EmptyKosRepository implements KosRepository {
+  @override
+  Future<List<Kos>> fetchKosList() async => const [];
+
+  @override
+  Future<List<Kos>> getCachedKosList() async => const [];
+
+  @override
+  Future<void> cacheKosList(List<Kos> items) async {}
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('MyApp menampilkan HomeScreen KosFinder', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(MyApp(kosRepository: _EmptyKosRepository()));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('KosFinder'), findsOneWidget);
+    expect(find.text('Belum ada data kos'), findsOneWidget);
+    expect(find.byIcon(Icons.info_outline), findsOneWidget);
   });
 }

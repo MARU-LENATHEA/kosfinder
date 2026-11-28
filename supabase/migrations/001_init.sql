@@ -166,3 +166,11 @@ CREATE POLICY "Pemilik atau admin dapat menghapus foto kos"
       OR public.is_admin()
     )
   );
+
+-- 7. Hak akses dasar role anon & authenticated pada schema dan tabel public
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON public.kos TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.kos TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.profiles TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_admin() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.current_user_role() TO authenticated;
